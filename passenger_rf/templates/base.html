@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пассажирам.РФ</title>
+</head>
+<body>
+    <header>
+        <h1>Пассажирам.РФ</h1>
+        <nav>
+            {% if user.is_authenticated %}
+                <span>Привет, {{ user.username }}</span>
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin_panel' %}">Панель администратора</a>
+                {% else %}
+                    <a href="{% url 'profile' %}">Личный кабинет</a>
+                    <a href="{% url 'application' %}">Новая заявка</a>
+                {% endif %}
+                <a href="{% url 'logout' %}">Выход</a>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 10px; margin: 10px 0; background: #e8f5e9; border: 1px solid #4caf50;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 Пассажирам.РФ</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Оформление заявки на обучение</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div>
+        <label>Вид транспорта:</label><br>
+        {{ form.transport_type }}
+    </div>
+    
+    <div>
+        <label>Дата начала обучения:</label><br>
+        {{ form.start_date }}
+    </div>
+    
+    <div>
+        <label>Способ оплаты:</label><br>
+        {{ form.payment_method }}
+    </div>
+    
+    <br>
+    <button type="submit">Отправить заявку</button>
+</form>
+
+<p><a href="{% url 'profile' %}">← Вернуться в личный кабинет</a></p>
+{% endblock %}

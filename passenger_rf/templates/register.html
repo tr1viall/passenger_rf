@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Регистрация</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div>
+        <label>Логин (мин. 6 символов, латинские буквы и цифры):</label><br>
+        <input type="text" name="login" required>
+        {% if form.login.errors %}
+            <div style="color: red;">{{ form.login.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label>Пароль (мин. 8 символов):</label><br>
+        <input type="password" name="password" required>
+        {% if form.password.errors %}
+            <div style="color: red;">{{ form.password.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label>Подтверждение пароля:</label><br>
+        <input type="password" name="password_confirm" required>
+        {% if form.password_confirm.errors %}
+            <div style="color: red;">{{ form.password_confirm.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label>ФИО:</label><br>
+        <input type="text" name="full_name" required>
+        {% if form.full_name.errors %}
+            <div style="color: red;">{{ form.full_name.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label>Дата рождения:</label><br>
+        <input type="date" name="birth_date" required>
+        {% if form.birth_date.errors %}
+            <div style="color: red;">{{ form.birth_date.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label>Контактный телефон:</label><br>
+        <input type="text" name="phone" required>
+        {% if form.phone.errors %}
+            <div style="color: red;">{{ form.phone.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label>E-mail:</label><br>
+        <input type="email" name="email" required>
+        {% if form.email.errors %}
+            <div style="color: red;">{{ form.email.errors.0 }}</div>
+        {% endif %}
+    </div>
+    
+    <br>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+
+<p><a href="{% url 'login' %}">Уже есть аккаунт? Войти</a></p>
+{% endblock %}

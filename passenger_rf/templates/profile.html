@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Личный кабинет</h2>
+
+<div>
+    <h3>Информация о пользователе</h3>
+    <p><strong>ФИО:</strong> {{ user.profile.full_name }}</p>
+    <p><strong>Email:</strong> {{ user.profile.email }}</p>
+    <p><strong>Телефон:</strong> {{ user.profile.phone }}</p>
+    <p><strong>Дата рождения:</strong> {{ user.profile.birth_date }}</p>
+</div>
+
+<hr>
+
+<div>
+    <h3>Мои заявки</h3>
+    {% if applications %}
+        {% for app in applications %}
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                <p><strong>Заявка #{{ app.id }}</strong></p>
+                <p>Вид транспорта: {{ app.get_transport_type_display }}</p>
+                <p>Дата начала: {{ app.start_date }}</p>
+                <p>Способ оплаты: {{ app.get_payment_method_display }}</p>
+                <p>Статус: <strong>{{ app.status }}</strong></p>
+                <p>Создана: {{ app.created_at }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>У вас пока нет заявок. <a href="{% url 'application' %}">Создать заявку</a></p>
+    {% endif %}
+</div>
+
+<hr>
+
+<div>
+    <h3>Мои отзывы</h3>
+    {% if reviews %}
+        {% for review in reviews %}
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                <p>{{ review.text }}</p>
+                <small>К заявке #{{ review.application.id }} - {{ review.created_at }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>У вас пока нет отзывов</p>
+    {% endif %}
+    
+    {% if can_review %}
+        <h4>Оставить отзыв</h4>
+        <form method="POST">
+            {% csrf_token %}
+            <div>
+                <label>Выберите заявку:</label>
+                <select name="application_id" required>
+                    <option value="">Выберите заявку</option>
+                    {% for app in applications %}
+                        {% if app.status == 'Обучение завершено' %}
+                            <option value="{{ app.id }}">Заявка #{{ app.id }} - {{ app.get_transport_type_display }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Текст отзыва:</label><br>
+                <textarea name="text" rows="4" required></textarea>
+            </div>
+            <br>
+            <button type="submit" name="review_submit">Отправить отзыв</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
